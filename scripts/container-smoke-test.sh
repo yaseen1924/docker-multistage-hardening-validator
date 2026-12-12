@@ -26,7 +26,7 @@ done
 STATUS_JSON="$(curl -fsS http://127.0.0.1:18080/healthz)"
 echo "Health endpoint response: ${STATUS_JSON}"
 
-HEADERS="$(curl -fsSI http://127.0.0.1:18080/api/v1/info)"
+HEADERS="$(curl -fsS -D - -o /dev/null http://127.0.0.1:18080/api/v1/info)"
 echo "${HEADERS}" | grep -qi "X-Content-Type-Options: nosniff"
 echo "${HEADERS}" | grep -qi "X-Frame-Options: DENY"
 echo "PASS: container smoke tests and security header verification succeeded."
