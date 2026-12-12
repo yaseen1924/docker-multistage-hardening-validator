@@ -1,0 +1,14 @@
+# Intentional insecure Dockerfile demonstrating CIS Docker Benchmark violations.
+FROM python:latest
+
+ENV API_SECRET_TOKEN=insecure-demo-placeholder-literal
+
+RUN apt-get update && apt-get install -y curl
+RUN curl -sSL https://example.invalid/setup.sh | bash
+RUN pip install fastapi
+RUN chmod -R 777 /tmp/app
+
+ADD https://example.invalid/app.tar.gz /app/
+EXPOSE 22 8080
+
+CMD ["python", "-m", "http.server", "8080"]
