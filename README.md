@@ -6,6 +6,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+
 ## 1. Professional Project Overview
 
 **Docker Multi-Stage Hardening Validator** delivers production-ready, CIS-aligned multi-stage Dockerfile templates (Python FastAPI, Java Maven/SonarQube, and Node.js), a runnable FastAPI microservice with defensive security headers, an automated container smoke-test script (`scripts/container-smoke-test.sh`), and a 13-rule Python Dockerfile linter (`docker-validator`).
